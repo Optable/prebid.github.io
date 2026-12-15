@@ -29,10 +29,12 @@ Note: Parameters are case-sensitive. ConnectID is the proper name of our product
 | Param under userSync.userIds[] | Scope | Type | Description | Example |
 | --- | --- | --- | --- | --- |
 | name | Required | String | The name of this module. | `"connectId"` |
-| params | Required | Object | Container of all module params. ||
-| params.pixelId | Required | Number | The Yahoo-supplied publisher-specific pixel ID. | `"0000"` |
-| params.he | Optional | String | The SHA-256 hashed user email address which has been lowercased prior to hashing.  |`"ed8ddbf5a171981db8ef938596ca297d5e3f84bcc280041c5880dba3baf9c1d4"`|
-| params.puid | Optional | String | A domain-specific user identifier such as a first-party cookie. If not passed, a puid value will be auto-generated and stored in local and / or cookie storage.  | `"ab9iibf5a231ii1db8ef911596ca297d5e3f84biii00041c5880dba3baf9c1da"` |
+| params | Required | Object | Container of all module params. | |
+| params.pixelId | Required unless `endpoint` is set | Number or String | The Yahoo-supplied publisher-specific pixel ID. Used in the default endpoint URL (`https://ups.analytics.yahoo.com/ups/<pixelId>/fed`) and sent as the `pixelId` query parameter. | `"0000"` |
+| params.endpoint | Required unless `pixelId` is set | String | ID endpoint URL. Replaces the default pixel URL; the query string is appended after a `?`. | `"https://example.com/ups/fed"` |
+| params['1p'] | Optional | Boolean, Number or String | Flags the request as first-party. `1`, `'1'` or `true` sends `1p=1`; anything else, including omitting it, sends `1p=0`. | `true` |
+| params.he | Optional | String | The SHA-256 hashed user email address which has been lowercased prior to hashing. | `"ed8ddbf5a171981db8ef938596ca297d5e3f84bcc280041c5880dba3baf9c1d4"` |
+| params.puid | Optional | String | A domain-specific user identifier such as a first-party cookie. If not passed, a puid value will be auto-generated and stored in local and / or cookie storage. | `"ab9iibf5a231ii1db8ef911596ca297d5e3f84biii00041c5880dba3baf9c1da"` |
 
 ## Yahoo ConnectID Examples
 
@@ -101,7 +103,7 @@ Follow the steps below to check that ConnectIDs are being successfully retrieved
 
 Yahoo ConnectID provides multiple mechanisms for users to manage their privacy choices. Users can manage their choices via [ConnectID Control Portal](http://connectid.yahoo.com), on the [Yahoo Privacy Dashboard](https://legal.yahoo.com/us/en/yahoo/privacy/dashboard/index.html) and [NAI’s Audience Matched Opt Out page](https://optout.networkadvertising.org/optout/email).  No further actions are required by Publishers as Yahoo will ensure that privacy choices selected by users via one of these methods are honored. We will automatically stop generating ConnectIDs for users who have opted-out.
 
-When desired, additional privacy control can be provided to your users. Within your privacy policy or website privacy settings, [Create an Easy Opt-in Opt-out Toggle](https://documentation.help.yahooinc.com/platform/SSP/Sellers/Integrate/Create-an-Easy-OptIn-Optout-Toggle.htm) for ConnectID.
+When desired, additional privacy control can be provided to your users. Within your privacy policy or website privacy settings, Create an Easy Opt-in Opt-out Toggle for ConnectID.
 
 Finally, ConnectID follows all global privacy laws (such as the CCPA) and industry frameworks (such as NAI, DAA and IAB). Yahoo will auto-detect most privacy signals present on the page (including those set by Prebid libraries) and not generate a ConnectID for users that have opted-out.
 

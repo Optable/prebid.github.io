@@ -10,13 +10,19 @@ about:
 - This example demonstrates asynchronous Prebid.js integration with a single Google Ad Manager ad slot
 - Default keyword targeting setup (<a href="/dev-docs/publisher-api-reference/bidderSettings.html">reference</a>)
 - Default price granularity
+- For a new GPT integration that needs no <code>disableInitialLoad()</code> and also covers GPT lazy loading and refreshes, see the <a href="/dev-docs/examples/gpt-request-hook-example.html">GPT Request Hook Example</a>
 
 pid: 10
 ---
 
 ## Basic Prebid.js Example
 
-{% capture htmlCodePrebid %}<h5>Div-1</h5>
+{% capture htmlCodePrebid %}
+<!-- DO NOT add this script in prod -->
+<script src="intercept-banner-not-for-prod.js" ></script>
+<!-- END -->
+
+<h5>Div-1</h5>
 <div id='div-1' style="min-height:250px;">
   <script type='text/javascript'>
     googletag.cmd.push(function() {
@@ -26,7 +32,8 @@ pid: 10
 </div>
 {% endcapture %}
 
-{% capture jsCode %}var sizes = [
+{% capture jsCode %}
+var sizes = [
   [300, 250]
 ];
 var PREBID_TIMEOUT = 700;
@@ -39,9 +46,9 @@ var adUnits = [{
     }
   },
   bids: [{
-    bidder: 'appnexus',
+    bidder: 'msft',
     params: {
-      placementId: 13144370
+      placement_id: 'XXXXXXX' //not used in prod
     }
   }]
 }];
@@ -67,8 +74,14 @@ function initAdserver() {
   if (pbjs.initAdserverSet) return;
   pbjs.initAdserverSet = true;
   googletag.cmd.push(function() {
-    pbjs.setTargetingForGPTAsync && pbjs.setTargetingForGPTAsync();
-    googletag.pubads().refresh();
+    if (pbjs.libLoaded) {
+      pbjs.que.push(function() {
+        pbjs.setTargetingForGPTAsync();
+        googletag.pubads().refresh();
+      });
+    } else {
+      googletag.pubads().refresh();
+    }
   });
 }
 

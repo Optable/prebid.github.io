@@ -5,7 +5,8 @@ description: Prebid OpenWebXChange Bidder Adapter
 multiformat_supported: will-bid-on-any
 pbjs: true
 biddercode: openwebxchange
-media_types: banner, video
+aliasCode: rise
+media_types: banner, video, native
 schain_supported: true
 coppa_supported: true
 pbs: false
@@ -15,29 +16,31 @@ floors_supported: true
 userIds: all
 gvl_id: 280
 sidebarType: 1
+pbjs_version_notes: deprecated; this alias has been replaced by the openweb bidder
 ---
 
-### Note
+## Note
+
+{: .alert.alert-warning :}
+Deprecated: the `openwebxchange` alias has been replaced by the [`openweb`](/dev-docs/bidders/openweb.html) bidder. Please use the `openweb` bidder moving forward.
 
 The OpenWebXChange adapter requires setup and approval.
 
-### Bid Parameters
+## Bid Parameters
 
-#### Banner, Video
+### Banner, Video, Native
 
 {: .table .table-bordered .table-striped }
 
 | Name | Scope | Type | Description | Example
 | ---- | ----- | ---- | ----------- | -------
-| `org` | required | String |  OpenWebXChange publisher Id  | "1234567890abcdef12345678"
-| `floorPrice` | optional | Number |  Minimum price in USD. <br/><br/> **WARNING:**<br/> Misuse of this parameter can impact revenue | 2.00
-| `placementId` | optional | String |  A unique placement identifier  | "12345678"
-| `testMode` | optional | Boolean |  This activates the test mode  | false
-| `rtbDomain` | optional | String |  Sets the seller end point    | "www.test.com"
-| `is_wrapper` | private | Boolean |  Please don't use unless your account manager asked you to    | false
-| `currency` | optional | String | 3 letters currency | "EUR"
+| `org` | required | String | OpenWebXChange publisher Id | "1234567890abcdef12345678"
+| `floorPrice` | optional | Number | Minimum price in USD. <br/><br/> **WARNING:**<br/> Misuse of this parameter can impact revenue | 2.00
+| `placementId` | optional | String | A unique placement identifier | "12345678"
+| `testMode` | optional | Boolean | This activates the test mode | false
+| `rtbDomain` | optional | String | Overrides the domain of the bid request endpoint | "www.test.com"
 
-### Example
+## Example
 
 ```javascript
 var adUnits = [{
@@ -88,11 +91,16 @@ var adUnits = [{
 ];
 ```
 
-### Configuration
+## Configuration
 
 We recommend setting UserSync by iframe for monetization.
 
-### Versions
+## Versions
 
-Prebid versions 5.0-5.3 are not supported
-Banner >= 6.14.0
+Prebid versions 5.0-5.3 are not supported.
+
+Banner >= 6.14.0.
+
+Native >= 9.27.0.
+
+Multi-format requests >= 9.27.0.
